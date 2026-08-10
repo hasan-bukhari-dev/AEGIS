@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# AEGIS runtime/user data
+.aegis/
+AEGIS_Data/
+*.aegisbackup
+*.db
+*.db-shm
+*.db-wal
+logs/
+versions/
+snapshots/
+backups/
+exports/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Tauri / Rust
+frontend/src-tauri/target/
+frontend/src-tauri/binaries/*.exe
+frontend/src-tauri/binaries/*.dll
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Test / coverage
+.coverage
+htmlcov/
+coverage/
+.coverage.*
+
+# Release / generated artifacts
+release/
+*.zip
+*.msi
+*.exe
+!sample-library/**/*.exe
+# TypeScript generated project outputs
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Local patch / audit staging
+_patch_backup_*/
+AEGIS_*_STAGE/
+
+
+_pre_github_backup_*/

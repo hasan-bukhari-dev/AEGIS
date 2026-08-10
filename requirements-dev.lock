@@ -1,0 +1,12 @@
+# AEGIS 1.0.0 dev/release additions
+-r requirements-runtime.lock
+certifi==2026.5.20
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+iniconfig==2.3.0
+packaging==25.0
+pluggy==1.6.0
+Pygments==2.20.0
+pytest==9.0.2
+pyinstaller==6.21.0

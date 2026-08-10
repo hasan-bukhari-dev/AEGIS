@@ -1,0 +1,57 @@
+{
+    "$schema":  "https://schema.tauri.app/config/2",
+    "productName":  "AEGIS",
+    "version":  "1.0.0",
+    "identifier":  "io.aegis.documentintelligence",
+    "build":  {
+                  "beforeDevCommand":  "npm run dev",
+                  "devUrl":  "http://127.0.0.1:1420",
+                  "beforeBuildCommand":  "npm run build",
+                  "frontendDist":  "../dist"
+              },
+    "app":  {
+                "windows":  [
+                                {
+                                    "title":  "AEGIS",
+                                    "width":  1280,
+                                    "height":  820,
+                                    "minWidth":  920,
+                                    "minHeight":  640,
+                                    "resizable":  true,
+                                    "fullscreen":  false,
+                                    "center":  true
+                                }
+                            ],
+                "security":  {
+                                 "csp":  "default-src \u0027self\u0027; img-src \u0027self\u0027 asset: data:; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; connect-src \u0027self\u0027 http://127.0.0.1:8765 http://localhost:8765"
+                             }
+            },
+    "bundle":  {
+                   "active":  true,
+                   "targets":  [
+                                   "nsis",
+                                   "msi"
+                               ],
+                   "icon":  [
+                                "icons/icon.png",
+                                "icons/icon.ico"
+                            ],
+                   "shortDescription":  "Controlled Document Intelligence \u0026 Governance",
+                   "longDescription":  "AEGIS provides controlled document monitoring, deterministic change intelligence, governance workflows, auditability, and analytics.",
+                   "externalBin":  [
+                                       "binaries/aegis-core"
+                                   ],
+                   "publisher":  "AEGIS Contributors",
+                   "copyright":  "Copyright © 2026 AEGIS contributors",
+                   "windows":  {
+                                   "nsis":  {
+                                                "installMode":  "currentUser",
+                                                "installerHooks":  "./windows/hooks.nsh"
+                                            },
+                                   "webviewInstallMode":  {
+                                                              "type":  "downloadBootstrapper",
+                                                              "silent":  true
+                                                          }
+                               }
+               }
+}

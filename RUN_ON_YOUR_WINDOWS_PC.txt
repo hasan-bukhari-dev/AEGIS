@@ -1,0 +1,42 @@
+AEGIS 1.0.0 — FINAL NATIVE GOLD STEP
+
+This package has passed the complete source/core regression gate (51/51 tests).
+The remaining Gold certification is native Windows execution.
+
+1) Install build prerequisites on the BUILD PC:
+   - Python 3.12
+   - Node.js 20+
+   - Rust stable (rustup)
+   - Microsoft Visual Studio Build Tools with Desktop development with C++
+
+2) Open PowerShell in this folder and run:
+
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\scripts\build_release_windows.ps1
+
+The script will automatically:
+   - run all AEGIS tests
+   - generate package-lock.json
+   - run npm audit (High/Critical gate)
+   - generate Cargo.lock
+   - run cargo audit (RustSec gate)
+   - build the React frontend
+   - freeze the Python/FastAPI backend into aegis-core.exe
+   - build the Tauri NSIS + MSI installers
+   - generate SHA-256 checksums
+
+Expected:
+   release\AEGIS-Setup-1.0.0.exe
+   release\AEGIS-1.0.0-x64.msi
+   release\SHA256SUMS.txt
+
+3) Install/test it:
+
+   .\scripts\device_gold_qa.ps1 -InstallerPath .\release\AEGIS-Setup-1.0.0.exe
+
+4) Complete every printed checkbox, especially:
+   baseline -> restart -> edit DOCX -> exact diff -> review -> action -> close -> Intelligence -> backup -> restore.
+
+5) Strongest final check: run the installer on a clean Windows VM with no Python/Node/Rust and use scripts\clean_machine_qa.ps1.
+
+Only after that full journey passes should the native binary release be labelled GOLD MASTER.
